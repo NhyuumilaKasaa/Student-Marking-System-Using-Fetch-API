@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Marks</title>
+</head> 
+<body>
+    <form id="marksform">
+        <h1>Marks</h1>
+
+        <label for="studentName">Student name</label>
+        <input type="text" id="studentName" name="studentName"><br>
+
+        <label for="rollNumber">Roll Number</label>
+        <input type="number" id="rollNumber" name="rollNumber"><br>
+
+        <label for="grade">Grade</label>
+        <input type="number" id="grade" name="grade"><br>
+
+        <label for="section">Section</label>
+        <input type="text" id="section" name="section"><br>
+
+        <h2>Subjects</h2><br>
+        
+        <label for="maths">Maths</label>
+        <input type="number" id="maths" name="maths"><br>
+
+        <label for="science">Science</label>
+        <input type="number" id="science" name="science"><br>
+
+        <label for="english">English</label>
+        <input type="number" id="english" name="english"><br>
+        
+        <label for="optionalMaths">Optional Maths</label>
+        <input type="number" id="optionalMaths" name="optionalMaths"><br>
+
+        <input type="submit" value="Submit">
+
+    </form>
+
+    <script>
+
+        document.getElementById("marksform").addEventListener("submit",async function(event){
+
+            event.preventDefault();
+
+            const marksData={
+                studentName:document.getElementById("studentName").value,
+                rollNumber:document.getElementById("rollNumber").value,
+                grade:document.getElementById("grade").value,
+                section:document.getElementById("section").value,
+                maths:document.getElementById("maths").value,
+                science:document.getElementById("science").value,
+                english:document.getElementById("english").value,
+                optionalMaths:document.getElementById("optionalMaths").value
+            };
+
+            try{
+                const response=await fetch("/submit-marks",{
+                    method:"POST",
+                    headers:{ "Content-Type":"application/json"},
+                    body:JSON.stringify(marksData)
+                });
+
+                if (response.ok) {
+                    const savedStudent = await response.json();
+                    alert(`Saved marks for: ${savedStudent.studentName}`);
+                    document.getElementById("marksform").reset(); // Reset form after submission
+                } else {
+                    alert("Failed to save student details.");
+                }
+
+            }
+            catch(error){
+                console.error("Error:",error);
+                alert("Something went wrong.");
+            }
+            
+    });
+
+    </script>
+</body>  
+</html>

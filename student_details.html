@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+    <head>
+         <meta charset="UTF-8">       
+        <title>Student Details</title>
+    </head>
+
+    <body>
+        <form id="studentform">
+
+            <label for="studentName">Student Name</label>
+            <input type="text" id="studentName" name="studentName"><br>
+
+            <label for="rollNumber">Roll Number</label>
+            <input type="number" id="rollNumber" name="rollNumber"><br>
+
+            <label for="grade">Grade</label>
+            <input type="number" id="grade" name="grade"><br>
+
+            <label for="section">Section</label>
+            <input type="text" id="section" name="section"><br>
+
+            <label for="bloodGroup">Blood Group</label>
+            <input type="text" id="bloodGroup" name="bloodGroup"><br>
+
+            <label for="contactNumber">Contact Number</label>
+            <input type="text" id="contactNumber" name="contactNumber"><br>
+
+            <label for="email">Email</label>
+            <input type="text" id="email" name="email"><br>
+
+            <input type="submit" value="Submit">
+        </form>
+
+        <script>
+
+            document.getElementById("studentform").addEventListener("submit", async function(event){
+
+                event.preventDefault(); // stop normal form submission
+
+                // Getting form data
+                // stduentData is a js object.
+
+                const studentData={
+                    studentName: document.getElementById("studentName").value,
+                    rollNumber: document.getElementById("rollNumber").value,
+                    grade: document.getElementById("grade").value,
+                    section: document.getElementById("section").value,
+                    bloodGroup: document.getElementById("bloodGroup").value,
+                    contactNumber: document.getElementById("contactNumber").value,
+                    email: document.getElementById("email").value
+                };
+
+                 try {
+                     // Send using Fetch API
+                     const response = await fetch("/submit-student-details", {
+                         method: "POST",
+                         headers: { "Content-Type": "application/json" },
+                         body: JSON.stringify(studentData)
+                    });
+
+                    if (response.ok) {
+                         const savedStudent = await response.json();
+                         alert(`Saved student: ${savedStudent.studentName}`);
+                         document.getElementById("studentform").reset(); // Reset form after submission
+                    } else {
+                        alert("Failed to save student details.");
+                    }
+
+                } catch (error) {
+                     console.error("Error:", error);
+                     alert("Something went wrong!");
+                }
+            });
+
+        </script>
+
+    </body>
+</html>

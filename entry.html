@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <title>Student Entry Page</title>
+    </head>
+
+    <body>
+        <form method="get" action="/result" id="resultform">
+            <label for="rollNumber">Enter the roll number:</label><br>
+            <input type="number" id="rollNumber" name="rollNumber"><br>
+            <input type="submit" value="Submit">
+        </form>
+
+        <h1>Marksheet Result</h1>
+        <p>Student Name: <span id="studentName"></span></p>
+        <p>Grade:        <span id="grade"></span></p>
+        <p>Section:      <span id="section"></span></p>
+        <p>Total Marks:  <span id="totalMarks"></span></p>
+        <p>GPA:          <span id="gpa"></span></p>
+
+    <script>
+        document.getElementById("resultform").addEventListener("submit",async function(event){
+            event.preventDefault();
+
+            const rollNumber=document.getElementById("rollNumber").value;
+
+            try{
+
+                const response=await fetch(`/result?rollNumber=${rollNumber}`);
+
+                if(response.ok){
+                    const data=await response.json();
+                    document.getElementById("studentName").innerText=data.studentName;
+                    document.getElementById("grade").innerText=data.grade;
+                    document.getElementById("section").innerText=data.section;
+                    document.getElementById("totalMarks").innerText=data.totalMarks;
+                    document.getElementById("gpa").innerText=data.gpa;
+                }else{
+                    alert("Student not found");
+                }
+            }catch(error){
+               console.error("Error:",error);
+               alert("Something went wrong.") 
+            }
+        });
+    </script>
+
+    </body>
+</html>
